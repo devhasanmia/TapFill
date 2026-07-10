@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TapFill - Profile Registration</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <div class="glow-bg absolute top-0 left-0 w-full h-[300px] bg-gradient-to-b from-emerald-100/40 to-transparent pointer-events-none -z-10"></div>
+  
+  <div class="max-w-4xl mx-auto p-4 md:p-6 font-sans">
+    <!-- Header -->
+    <header class="mb-6 flex flex-col sm:flex-row justify-between items-center bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-emerald-600 text-white p-2.5 rounded-lg shadow-md flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">TapFill <span class="text-emerald-600 text-xs font-semibold ml-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">Profile Hub</span></h1>
+          <p class="text-xs md:text-sm text-slate-500 font-medium font-siliguri">আবেদনকারী প্রোফাইল তৈরি ও হালনাগাদ করুন</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="shopkeeper-info" class="hidden text-right">
+          <span class="block text-xs font-bold text-slate-800" id="active-shop-name"></span>
+          <span class="block text-[10px] text-slate-500 font-semibold" id="active-shop-mobile"></span>
+        </div>
+        <button id="btn-shopkeeper-logout" class="hidden text-xs font-bold text-red-600 hover:text-white hover:bg-red-600 bg-red-50 border border-red-200 px-3 py-1.5 rounded-lg transition cursor-pointer">
+          Logout
+        </button>
+        <a href="/admin" class="text-xs font-bold text-slate-600 hover:text-emerald-600 bg-slate-100 hover:bg-slate-200 border px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          Admin Panel
+        </a>
+      </div>
+    </header>
+
+    <!-- ==================== SHOPKEEPER AUTHENTICATION PANEL ==================== -->
+    <div id="shopkeeper-auth-panel" class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200/80 shadow-lg max-w-md mx-auto my-12 animate-scale-up">
+      <!-- Login Form -->
+      <form id="shopkeeper-login-form" class="space-y-4">
+        <h3 class="text-base font-extrabold text-slate-900 mb-1">Shopkeeper Login</h3>
+        <p class="text-xs text-slate-500 font-siliguri mb-3">আপনার নিবন্ধিত মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number</label>
+          <input type="text" id="login-mobile" required class="w-full px-3.5 py-2.5 border rounded-xl text-sm font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-500 transition" placeholder="e.g. 01712345678">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <input type="password" id="login-password" required class="w-full px-3.5 py-2.5 border rounded-xl text-sm bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-500 transition" placeholder="••••••••">
+        </div>
+        <span id="login-error-msg" class="text-xs font-bold text-red-600 mt-2 block hidden"></span>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition text-xs shadow-md cursor-pointer">
+          Log In
+        </button>
+      </form>
+
+      <hr class="my-6 border-slate-100">
+
+      <!-- Register Form -->
+      <form id="shopkeeper-register-form" class="space-y-4">
+        <h3 class="text-base font-extrabold text-slate-900 mb-1">Register New Shop</h3>
+        <p class="text-xs text-slate-500 font-siliguri mb-3 font-semibold text-emerald-600">নিবন্ধন করুন। এডমিন অনুমোদন দিলে লগইন করতে পারবেন।</p>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Shop / Business Name</label>
+          <input type="text" id="reg-shop-name" required class="w-full px-3.5 py-2.5 border rounded-xl text-sm font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-500 transition" placeholder="e.g. Hasan Telecom">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number (Primary)</label>
+          <input type="text" id="reg-mobile" required class="w-full px-3.5 py-2.5 border rounded-xl text-sm font-bold bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-500 transition" placeholder="e.g. 01712345678">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Set Password</label>
+          <input type="password" id="reg-password" required class="w-full px-3.5 py-2.5 border rounded-xl text-sm bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-500 transition" placeholder="••••••••">
+        </div>
+        <span id="reg-status-msg" class="text-xs font-bold mt-2 block"></span>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition text-xs shadow-md cursor-pointer">
+          Submit Registration
+        </button>
+      </form>
+    </div>
+
+    <!-- ==================== MAIN WORKSPACE (HIDDEN UNTIL AUTHENTICATED) ==================== -->
+    <div id="main-workspace" class="hidden">
+      <!-- Top Action Panel: Authentication -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm mb-6">
+      <h2 class="text-sm font-bold text-slate-800 mb-1 flex items-center gap-2">
+        <svg class="w-4.5 h-4.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+        </svg>
+        Sync Profile
+      </h2>
+      <p class="text-xs text-slate-500 mb-4">প্রোফাইল লোড করতে আপনার মোবাইল নম্বর দিন।</p>
+      
+      <div class="max-w-md">
+        <label for="mobileNo" class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number (Primary) *</label>
+        <input type="text" id="mobileNo" required class="w-full px-3 py-2 border rounded-lg text-sm bg-slate-50 font-bold focus:outline-none focus:border-emerald-500 focus:bg-white transition" placeholder="e.g. 01712345678">
+      </div>
+      
+      <div class="mt-4 flex items-center gap-3">
+        <button type="button" id="btnLoadProfile" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2 text-xs rounded-lg transition shadow-sm">
+          🔍 Load / Create Profile
+        </button>
+        <span class="text-xs font-semibold" id="configStatus"></span>
+      </div>
+    </div>
+
+    <!-- Active Form Content (Hidden by default until Sync) -->
+    <div id="itl-dashboard-content" class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 md:p-6 hidden">
+      
+      <!-- One-Click Fill (Paste JSON) -->
+      <div class="bg-emerald-50/50 p-5 rounded-xl border border-emerald-100 mb-6">
+        <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+          <h4 class="font-bold text-emerald-800 text-sm flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+            One-Click Fill (Paste JSON)
+          </h4>
+          <div class="flex gap-2">
+            <a href="https://gemini.google.com/app" target="_blank" class="bg-white border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-emerald-600 hover:text-white transition no-underline shadow-sm flex items-center gap-1.5">
+              <img draggable="false" role="img" class="w-3.5 h-3.5" alt="✨" src="https://s.w.org/images/core/emoji/17.0.2/svg/2728.svg"> Gemini
+            </a>
+            <button type="button" id="btn_copy_prompt" class="bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-black transition shadow-sm flex items-center gap-1.5">
+              <img draggable="false" role="img" class="w-3.5 h-3.5" alt="📋" src="https://s.w.org/images/core/emoji/17.0.2/svg/1f4cb.svg"> Copy Prompt
+            </button>
+          </div>
+        </div>
+        <textarea id="json_paste_area" class="w-full h-24 p-3 border border-emerald-200 rounded-lg text-xs font-mono focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white" placeholder='Paste your JSON data here (e.g. { "name": "MD. ASADUZZAMAN", "mobile": "01712345678", ... })'></textarea>
+        <div class="mt-3 flex items-center gap-2">
+          <button type="button" id="btn_autofill" class="bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-bold hover:bg-emerald-700 transition text-xs shadow-sm">
+            Fill Form Automatically
+          </button>
+          <span id="json_msg" class="text-xs font-bold ml-2"></span>
+        </div>
+      </div>
+
+      <!-- Main Form -->
+      <form id="itl_job_form" class="space-y-6">
+        <div id="form_msg" class="hidden p-3.5 rounded-lg text-center font-bold text-sm"></div>
+
+        <!-- Section 1: Personal Info -->
+        <div class="bg-slate-50/50 p-5 rounded-xl border border-slate-200/60 shadow-sm">
+          <div class="font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4 text-sm flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-emerald-500 rounded-full"></span> Personal Information
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile (Unique ID / Phone) *</label>
+              <input name="f[mobile]" class="in-box bg-slate-100 font-bold" required readonly placeholder="e.g. 01712345678">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Name (EN) *</label>
+              <input name="f[name]" class="in-box" required placeholder="e.g. MD. ASADUZZAMAN">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Name (BN)</label>
+              <input name="f[name_bn]" class="in-box" placeholder="যেমন: মো: আসাদুজ্জামান">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Father's Name (EN) *</label>
+              <input name="f[father]" class="in-box" required placeholder="e.g. MD. RAFIQUL ISLAM">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Father's Name (BN)</label>
+              <input name="f[father_bn]" class="in-box" placeholder="যেমন: মো: রফিকুল ইসলাম">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Mother's Name (EN) *</label>
+              <input name="f[mother]" class="in-box" required placeholder="e.g. MRS. FATEMA BEGUM">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Mother's Name (BN)</label>
+              <input name="f[mother_bn]" class="in-box" placeholder="যেমন: মোছা: ফাতেমা বেগম">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">DOB *</label>
+              <input type="date" name="f[dob]" class="in-box" required>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Religion *</label>
+              <select name="f[religion]" class="in-box select-box" required>
+                <option value="">Select</option>
+                <option value="Islam">Islam</option>
+                <option value="Hinduism">Hinduism</option>
+                <option value="Christianity">Christianity</option>
+                <option value="Buddhism">Buddhism</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Gender *</label>
+              <select name="f[gender]" class="in-box select-box" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Marital Status *</label>
+              <select name="f[marital_status]" id="field_marital_status" class="in-box select-box" required>
+                <option value="">Select</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+              </select>
+            </div>
+            <div id="group_spouse_name" class="hidden">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Spouse Name</label>
+              <input name="f[spouse_name]" class="in-box" placeholder="e.g. Spouse Full Name">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Quota *</label>
+              <select name="f[quota]" class="in-box select-box" required>
+                <option value="Not Applicable">Not Applicable</option>
+                <option value="Freedom Fighter">Freedom Fighter</option>
+                <option value="Freedom Fighter Child">Freedom Fighter Child</option>
+                <option value="Freedom Fighter Grandchild">Freedom Fighter Grandchild</option>
+                <option value="Orphan">Orphan</option>
+                <option value="Tribal">Tribal</option>
+                <option value="Ansar-VDP">Ansar-VDP</option>
+                <option value="Physically Handicapped">Physically Handicapped</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Dept Status *</label>
+              <select name="f[dep_status]" class="in-box select-box" required>
+                <option value="Not Applicable">Not Applicable</option>
+                <option value="Govt. Employee">Govt. Employee</option>
+                <option value="Semi Govt. Employee">Semi Govt. Employee</option>
+                <option value="Autonomous">Autonomous</option>
+                <option value="Departmental Candidate">Departmental Candidate</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Identity & Docs -->
+        <div class="bg-slate-50/50 p-5 rounded-xl border border-slate-200/60 shadow-sm">
+          <div class="font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4 text-sm flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-emerald-500 rounded-full"></span> Identity Verification & Contact
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">NID (Yes/No) *</label>
+              <select name="f[nid]" id="field_nid" class="in-box select-box" required>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+            <div id="group_nid_no" class="hidden">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">NID Number</label>
+              <input name="f[nid_no]" class="in-box" placeholder="e.g. 199XXXXXXXXXXXX">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Birth Reg (Yes/No) *</label>
+              <select name="f[breg]" id="field_breg" class="in-box select-box" required>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+            <div id="group_breg_no" class="hidden">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Birth Reg Number</label>
+              <input name="f[breg_no]" class="in-box" placeholder="e.g. 200XXXXXXXXXXXX">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Passport (Yes/No) *</label>
+              <select name="f[passport]" id="field_passport" class="in-box select-box" required>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+            <div id="group_passport_no" class="hidden">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Passport Number</label>
+              <input name="f[passport_no]" class="in-box" placeholder="e.g. EHXXXXXXX">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+              <input type="email" name="f[email]" class="in-box" placeholder="e.g. name@domain.com">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Address Details -->
+        <div class="bg-slate-50/50 p-5 rounded-xl border border-slate-200/60 shadow-sm">
+          <div class="font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4 text-sm flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-emerald-500 rounded-full"></span> Address Information
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Present Address -->
+            <div class="space-y-4">
+              <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider border-b pb-1 border-slate-200">Present Address</h5>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="col-span-2">
+                  <label class="block text-xs text-slate-500 mb-1">Care Of *</label>
+                  <input name="f[present_careof]" class="in-box" required placeholder="e.g. MD. RAFIQUL ISLAM">
+                </div>
+                <div class="col-span-2">
+                  <label class="block text-xs text-slate-500 mb-1">Village/Town/Road *</label>
+                  <input name="f[present_village]" class="in-box" required placeholder="e.g. Sector-4, Uttara">
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">District *</label>
+                  <select name="f[present_district]" class="in-box select-box" required>
+                    <option value="">Select District</option>
+                    <option value="Bagerhat">Bagerhat</option><option value="Bandarban">Bandarban</option><option value="Barguna">Barguna</option><option value="Barishal">Barishal</option><option value="Bhola">Bhola</option><option value="Bogura">Bogura</option><option value="Brahmanbaria">Brahmanbaria</option><option value="Chandpur">Chandpur</option><option value="Chapainawabganj">Chapainawabganj</option><option value="Chattogram">Chattogram</option><option value="Chuadanga">Chuadanga</option><option value="Comilla">Comilla</option><option value="Cox's Bazar">Cox's Bazar</option><option value="Dhaka">Dhaka</option><option value="Dinajpur">Dinajpur</option><option value="Faridpur">Faridpur</option><option value="Feni">Feni</option><option value="Gaibandha">Gaibandha</option><option value="Gazipur">Gazipur</option><option value="Gopalganj">Gopalganj</option><option value="Habiganj">Habiganj</option><option value="Jamalpur">Jamalpur</option><option value="Jashore">Jashore</option><option value="Jhalokati">Jhalokati</option><option value="Jhenaidah">Jhenaidah</option><option value="Joypurhat">Joypurhat</option><option value="Khagrachhari">Khagrachhari</option><option value="Khulna">Khulna</option><option value="Kishoreganj">Kishoreganj</option><option value="Kurigram">Kurigram</option><option value="Kushtia">Kushtia</option><option value="Lakshmipur">Lakshmipur</option><option value="Lalmonirhat">Lalmonirhat</option><option value="Madaripur">Madaripur</option><option value="Magura">Magura</option><option value="Manikganj">Manikganj</option><option value="Meherpur">Meherpur</option><option value="Moulvibazar">Moulvibazar</option><option value="Munshiganj">Munshiganj</option><option value="Mymensingh">Mymensingh</option><option value="Naogaon">Naogaon</option><option value="Narail">Narail</option><option value="Narayanganj">Narayanganj</option><option value="Narsingdi">Narsingdi</option><option value="Natore">Natore</option><option value="Netrokona">Netrokona</option><option value="Nilphamari">Nilphamari</option><option value="Noakhali">Noakhali</option><option value="Pabna">Pabna</option><option value="Panchagarh">Panchagarh</option><option value="Patuakhali">Patuakhali</option><option value="Pirojpur">Pirojpur</option><option value="Rajbari">Rajbari</option><option value="Rajshahi">Rajshahi</option><option value="Rangamati">Rangamati</option><option value="Rangpur">Rangpur</option><option value="Satkhira">Satkhira</option><option value="Shariatpur">Shariatpur</option><option value="Sherpur">Sherpur</option><option value="Sirajganj">Sirajganj</option><option value="Sunamganj">Sunamganj</option><option value="Sylhet">Sylhet</option><option value="Tangail">Tangail</option><option value="Thakurgaon">Thakurgaon</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">Upazila *</label>
+                  <input name="f[present_upazila]" class="in-box" required placeholder="e.g. Uttara West">
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">Post Office *</label>
+                  <input name="f[present_post]" class="in-box" required placeholder="e.g. Uttara">
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">Post Code *</label>
+                  <input name="f[present_postcode]" class="in-box" required placeholder="e.g. 1230">
+                </div>
+              </div>
+            </div>
+
+            <!-- Permanent Address -->
+            <div class="space-y-4">
+              <div class="flex justify-between items-center border-b pb-1 border-slate-200">
+                <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Permanent Address</h5>
+                <label class="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-emerald-700">
+                  <input type="checkbox" id="field_is_permanent_same" name="f[is_permanent_same]" value="1" class="w-3.5 h-3.5 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                  Same as Present?
+                </label>
+              </div>
+              <div id="permanent_fields_wrapper" class="grid grid-cols-2 gap-3 transition-opacity duration-300">
+                <div class="col-span-2">
+                  <label class="block text-xs text-slate-500 mb-1">Care Of *</label>
+                  <input name="f[permanent_careof]" class="in-box" required placeholder="e.g. MD. RAFIQUL ISLAM">
+                </div>
+                <div class="col-span-2">
+                  <label class="block text-xs text-slate-500 mb-1">Village/Town/Road *</label>
+                  <input name="f[permanent_village]" class="in-box" required placeholder="e.g. Vill: Pirojpur, Post: Hat">
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">District *</label>
+                  <select name="f[permanent_district]" class="in-box select-box" required>
+                    <option value="">Select District</option>
+                    <option value="Bagerhat">Bagerhat</option><option value="Bandarban">Bandarban</option><option value="Barguna">Barguna</option><option value="Barishal">Barishal</option><option value="Bhola">Bhola</option><option value="Bogura">Bogura</option><option value="Brahmanbaria">Brahmanbaria</option><option value="Chandpur">Chandpur</option><option value="Chapainawabganj">Chapainawabganj</option><option value="Chattogram">Chattogram</option><option value="Chuadanga">Chuadanga</option><option value="Comilla">Comilla</option><option value="Cox's Bazar">Cox's Bazar</option><option value="Dhaka">Dhaka</option><option value="Dinajpur">Dinajpur</option><option value="Faridpur">Faridpur</option><option value="Feni">Feni</option><option value="Gaibandha">Gaibandha</option><option value="Gazipur">Gazipur</option><option value="Gopalganj">Gopalganj</option><option value="Habiganj">Habiganj</option><option value="Jamalpur">Jamalpur</option><option value="Jashore">Jashore</option><option value="Jhalokati">Jhalokati</option><option value="Jhenaidah">Jhenaidah</option><option value="Joypurhat">Joypurhat</option><option value="Khagrachhari">Khagrachhari</option><option value="Khulna">Khulna</option><option value="Kishoreganj">Kishoreganj</option><option value="Kurigram">Kurigram</option><option value="Kushtia">Kushtia</option><option value="Lakshmipur">Lakshmipur</option><option value="Lalmonirhat">Lalmonirhat</option><option value="Madaripur">Madaripur</option><option value="Magura">Magura</option><option value="Manikganj">Manikganj</option><option value="Meherpur">Meherpur</option><option value="Moulvibazar">Moulvibazar</option><option value="Munshiganj">Munshiganj</option><option value="Mymensingh">Mymensingh</option><option value="Naogaon">Naogaon</option><option value="Narail">Narail</option><option value="Narayanganj">Narayanganj</option><option value="Narsingdi">Narsingdi</option><option value="Natore">Natore</option><option value="Netrokona">Netrokona</option><option value="Nilphamari">Nilphamari</option><option value="Noakhali">Noakhali</option><option value="Pabna">Pabna</option><option value="Panchagarh">Panchagarh</option><option value="Patuakhali">Patuakhali</option><option value="Pirojpur">Pirojpur</option><option value="Rajbari">Rajbari</option><option value="Rajshahi">Rajshahi</option><option value="Rangamati">Rangamati</option><option value="Rangpur">Rangpur</option><option value="Satkhira">Satkhira</option><option value="Shariatpur">Shariatpur</option><option value="Sherpur">Sherpur</option><option value="Sirajganj">Sirajganj</option><option value="Sunamganj">Sunamganj</option><option value="Sylhet">Sylhet</option><option value="Tangail">Tangail</option><option value="Thakurgaon">Thakurgaon</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">Upazila *</label>
+                  <input name="f[permanent_upazila]" class="in-box" required placeholder="e.g. Kahaloo">
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">Post Office *</label>
+                  <input name="f[permanent_post]" class="in-box" required placeholder="e.g. Hat">
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 mb-1">Post Code *</label>
+                  <input name="f[permanent_postcode]" class="in-box" required placeholder="e.g. 5870">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Education Details -->
+        <div class="bg-slate-50/50 p-5 rounded-xl border border-slate-200/60 shadow-sm space-y-6">
+          <div class="font-bold text-slate-800 border-b border-slate-200 pb-2 mb-2 text-sm flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-emerald-500 rounded-full"></span> Education Credentials
+          </div>
+          
+          <!-- SSC -->
+          <div>
+            <div class="bg-emerald-600/10 text-emerald-800 text-xs px-3 py-1.5 rounded-lg font-bold border-l-4 border-emerald-500 mb-3">SSC / Secondary Level</div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-7 gap-3">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Exam *</label>
+                <select name="f[ssc_exam]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="S.S.C">S.S.C</option>
+                  <option value="Dakhil">Dakhil</option>
+                  <option value="S.S.C Vocational">S.S.C Vocational</option>
+                  <option value="O Level">O Level</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Board *</label>
+                <select name="f[ssc_board]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="Dhaka">Dhaka</option>
+                  <option value="Cumilla">Cumilla</option>
+                  <option value="Madrasah">Madrasah</option>
+                  <option value="BTEB">BTEB</option>
+                  <option value="Rajshahi">Rajshahi</option>
+                  <option value="Jessore">Jessore</option>
+                  <option value="Chittagong">Chittagong</option>
+                  <option value="Barisal">Barisal</option>
+                  <option value="Sylhet">Sylhet</option>
+                  <option value="Dinajpur">Dinajpur</option>
+                  <option value="Mymensingh">Mymensingh</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Roll *</label>
+                <input name="f[ssc_roll]" class="in-box text-xs" required placeholder="e.g. 123456">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Group *</label>
+                <select name="f[ssc_group]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="Science">Science</option>
+                  <option value="Humanities">Humanities</option>
+                  <option value="Business Studies">Business Studies</option>
+                  <option value="General">General</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Year *</label>
+                <input name="f[ssc_year]" type="number" min="1990" max="2027" class="in-box text-xs" required placeholder="e.g. 2018">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Result Type *</label>
+                <select name="f[ssc_result_type]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="GPA (Out of 5)">GPA (Out of 5)</option>
+                  <option value="GPA (Out of 4)">GPA (Out of 4)</option>
+                  <option value="First Division">First Division</option>
+                  <option value="Second Division">Second Division</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">GPA/Result *</label>
+                <input name="f[ssc_result]" class="in-box text-xs" required placeholder="e.g. 5.00">
+              </div>
+            </div>
+          </div>
+
+          <!-- HSC -->
+          <div>
+            <div class="bg-emerald-600/10 text-emerald-800 text-xs px-3 py-1.5 rounded-lg font-bold border-l-4 border-emerald-500 mb-3">HSC / Higher Secondary Level</div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-7 gap-3">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Exam *</label>
+                <select name="f[hsc_exam]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="H.S.C">H.S.C</option>
+                  <option value="Alim">Alim</option>
+                  <option value="H.S.C Vocational">H.S.C Vocational</option>
+                  <option value="A Level">A Level</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Board *</label>
+                <select name="f[hsc_board]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="Dhaka">Dhaka</option>
+                  <option value="Cumilla">Cumilla</option>
+                  <option value="Madrasah">Madrasah</option>
+                  <option value="BTEB">BTEB</option>
+                  <option value="Rajshahi">Rajshahi</option>
+                  <option value="Jessore">Jessore</option>
+                  <option value="Chittagong">Chittagong</option>
+                  <option value="Barisal">Barisal</option>
+                  <option value="Sylhet">Sylhet</option>
+                  <option value="Dinajpur">Dinajpur</option>
+                  <option value="Mymensingh">Mymensingh</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Roll *</label>
+                <input name="f[hsc_roll]" class="in-box text-xs" required placeholder="e.g. 123456">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Group *</label>
+                <select name="f[hsc_group]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="Science">Science</option>
+                  <option value="Humanities">Humanities</option>
+                  <option value="Business Studies">Business Studies</option>
+                  <option value="General">General</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Year *</label>
+                <input name="f[hsc_year]" type="number" min="1990" max="2028" class="in-box text-xs" required placeholder="e.g. 2020">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Result Type *</label>
+                <select name="f[hsc_result_type]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="GPA (Out of 5)">GPA (Out of 5)</option>
+                  <option value="GPA (Out of 4)">GPA (Out of 4)</option>
+                  <option value="First Division">First Division</option>
+                  <option value="Second Division">Second Division</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">GPA/Result *</label>
+                <input name="f[hsc_result]" class="in-box text-xs" required placeholder="e.g. 4.80">
+              </div>
+            </div>
+          </div>
+
+          <!-- Graduation -->
+          <div>
+            <div class="flex items-center justify-between bg-emerald-600/10 text-emerald-800 text-xs px-3 py-1.5 rounded-lg font-bold border-l-4 border-emerald-500 mb-3">
+              <span>Graduation Level</span>
+              <label class="flex items-center gap-1 cursor-pointer text-[10px] font-bold text-emerald-700">
+                <input type="checkbox" id="field_has_graduation" checked class="w-3.5 h-3.5 text-emerald-600 rounded focus:ring-emerald-500 border-slate-300">
+                Include Graduation
+              </label>
+            </div>
+            <div id="graduation_fields_wrapper" class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-7 gap-3">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Exam *</label>
+                <select name="f[gra_exam]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="B.Sc (Honours)">B.Sc (Honours)</option>
+                  <option value="B.A (Honours)">B.A (Honours)</option>
+                  <option value="B.S.S (Honours)">B.S.S (Honours)</option>
+                  <option value="B.B.A">B.B.A</option>
+                  <option value="LL.B (Honours)">LL.B (Honours)</option>
+                  <option value="Honours">Honours</option>
+                  <option value="Pass Course">Pass Course</option>
+                  <option value="BBS">BBS</option>
+                  <option value="Diploma">Diploma</option>
+                </select>
+              </div>
+              <div class="col-span-1 md:col-span-2">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Subject *</label>
+                <input name="f[gra_subject]" class="in-box text-xs" required placeholder="e.g. Computer Science">
+              </div>
+              <div class="col-span-1 md:col-span-2">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Institute *</label>
+                <input name="f[gra_institute]" class="in-box text-xs" required placeholder="e.g. Dhaka University">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Passing Year *</label>
+                <input name="f[gra_year]" type="number" min="1995" max="2028" class="in-box text-xs" required placeholder="e.g. 2024">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Duration *</label>
+                <select name="f[gra_duration]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="4 Years">4 Years</option>
+                  <option value="3 Years">3 Years</option>
+                  <option value="5 Years">5 Years</option>
+                  <option value="2 Years">2 Years</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Result Type *</label>
+                <select name="f[gra_result_type]" class="in-box select-box text-xs" required>
+                  <option value="">Select</option>
+                  <option value="GPA (Out of 4)">GPA (Out of 4)</option>
+                  <option value="GPA (Out of 5)">GPA (Out of 5)</option>
+                  <option value="First Division">First Division</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Result/CGPA *</label>
+                <input name="f[gra_result]" class="in-box text-xs" required placeholder="e.g. 3.75">
+              </div>
+            </div>
+          </div>
+
+          <!-- Masters -->
+          <div>
+            <div class="flex items-center justify-between bg-emerald-600/10 text-emerald-800 text-xs px-3 py-1.5 rounded-lg font-bold border-l-4 border-emerald-500 mb-3">
+              <span>Masters Level (Optional)</span>
+              <label class="flex items-center gap-1 cursor-pointer text-[10px] font-bold text-emerald-700">
+                <input type="checkbox" id="field_has_masters" class="w-3.5 h-3.5 text-emerald-600 rounded focus:ring-emerald-500 border-slate-300">
+                Include Masters Details
+              </label>
+            </div>
+            <div id="masters_fields_wrapper" class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-7 gap-3 opacity-40 pointer-events-none transition-all duration-300">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Exam</label>
+                <select name="f[mas_exam]" class="in-box select-box text-xs">
+                  <option value="">Select</option>
+                  <option value="M.Sc">M.Sc</option>
+                  <option value="M.A">M.A</option>
+                  <option value="M.S.S">M.S.S</option>
+                  <option value="M.B.A">M.B.A</option>
+                  <option value="LL.M">LL.M</option>
+                  <option value="Masters">Masters</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+              <div class="col-span-1 md:col-span-2">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Subject</label>
+                <input name="f[mas_subject]" class="in-box text-xs" placeholder="e.g. Software Engineering">
+              </div>
+              <div class="col-span-1 md:col-span-2">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Institute</label>
+                <input name="f[mas_institute]" class="in-box text-xs" placeholder="e.g. Jahangirnagar University">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Passing Year</label>
+                <input name="f[mas_year]" type="number" min="1995" max="2028" class="in-box text-xs" placeholder="e.g. 2025">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Duration</label>
+                <select name="f[mas_duration]" class="in-box select-box text-xs">
+                  <option value="">Select</option>
+                  <option value="1 Year">1 Year</option>
+                  <option value="2 Years">2 Years</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Result Type</label>
+                <select name="f[mas_result_type]" class="in-box select-box text-xs">
+                  <option value="">Select</option>
+                  <option value="GPA (Out of 4)">GPA (Out of 4)</option>
+                  <option value="GPA (Out of 5)">GPA (Out of 5)</option>
+                  <option value="First Division">First Division</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Result/CGPA</label>
+                <input name="f[mas_result]" class="in-box text-xs" placeholder="e.g. 3.80">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-4">
+          <button type="submit" id="btn_save" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white p-4 font-bold rounded-xl transition uppercase cursor-pointer text-sm shadow-md tracking-wider">
+            Save Applicant Data
+          </button>
+        </div>
+      </form>
+    </div> <!-- Close main-workspace -->
+  </div> <!-- Close root container -->
+
+  <script src="app.js"></script>
+</body>
+</html>

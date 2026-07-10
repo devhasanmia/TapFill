@@ -1,0 +1,98 @@
+/* Custom Global Styles & Utility Classes complementing Tailwind */
+
+body {
+  font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+  background-color: #f8fafc;
+}
+
+/* Custom Input Field styling */
+.in-box {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #1e293b;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+.in-box:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: #059669; /* Emerald 600 */
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15); /* Emerald focus ring */
+}
+
+.in-box::placeholder {
+  color: #94a3b8;
+}
+
+/* Input boxes with invalid or incomplete data */
+.filled-bad {
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+}
+
+/* Input boxes with verified / good data */
+.filled-ok {
+  border-color: #a7f3d0;
+  background-color: #ecfdf5;
+}
+
+/* Dropdown styling adjustment */
+.select-box {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.25rem;
+}
+
+/* Modal scale-up animation */
+@keyframes scaleUp {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Table layout adjustments */
+th {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+
+/* Scrollbar customizations */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

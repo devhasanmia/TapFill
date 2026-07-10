@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "TapFill - Teletalk Job Autofill",
+  "version": "1.0.0",
+  "description": "Autofill Teletalk job application forms automatically and securely.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://itlancerbd.com/*",
+    "https://*.teletalk.com.bd/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
